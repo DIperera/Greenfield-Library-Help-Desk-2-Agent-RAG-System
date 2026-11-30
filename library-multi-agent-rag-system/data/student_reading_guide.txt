@@ -1,0 +1,647 @@
+================================================================================
+STUDENT READING GUIDE - STUDENT AGENT KNOWLEDGE BASE
+================================================================================
+Library: Greenfield University Library (fictional institution, sample data)
+File: student_reading_guide.txt
+Data snapshot date: 2026-12-01 (today's date for all examples in this file)
+Owner agent: Student Agent
+Related file: library_catalog_and_policies.txt (used by the Librarian Agent)
+Currency: Sri Lankan Rupees (LKR)
+
+Purpose of this file:
+- Gives the Student Agent each student's profile, course reading lists,
+  recommended books by subject, and worked examples of common student requests.
+- Book IDs (B001 to B022) and student IDs match the Librarian Agent's catalog.
+- For live availability, shelf locations and final rule decisions, the Student
+  Agent must hand off to the Librarian Agent. library_catalog_and_policies.txt
+  is the authoritative source when the two files differ.
+- Each section starts with a "SECTION" header, each student starts with
+  "STUDENT ID:", each module starts with "MODULE:" and each scenario starts
+  with "SCENARIO" so the file chunks cleanly for RAG.
+
+
+================================================================================
+SECTION 1: STUDENT PROFILES
+================================================================================
+
+Profile field notes:
+- Borrowing Limit: Undergraduate 5 books, Postgraduate 8 books, Foundation 3 books.
+- Currently Borrowed lists BOOK ID, title, due date and renewals used (max 2).
+- Overdue History lists past late returns over the last 12 months.
+- Account Status: Active, Restricted (has an overdue item) or Suspended
+  (unpaid fines over LKR 500).
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2023-0145
+Name: Nimal Perera
+Programme: BSc (Hons) Computer Science
+Year / Level: Year 2, Undergraduate
+Enrolled Modules (this semester): CS2010 Data Structures and Algorithms, CS2040 Computer Networks, CS2050 Operating Systems, DS2010 Statistical Learning
+Borrowing Limit: 5
+Current Borrowed Books Count: 3
+Currently Borrowed:
+- B002 Clean Code, due 2026-12-08, renewals used 0
+- B004 Operating System Concepts, due 2026-12-03, renewals used 1
+- B012 An Introduction to Statistical Learning, due 2026-12-12, renewals used 0
+Past Overdue History: 1 incident. B003 Computer Networking returned 3 days late in March 2026. Fine LKR 60, paid.
+Unpaid Fines: LKR 0
+Waiting Lists: B001 Introduction to Algorithms, position 2 of 3
+Account Status: Active (good standing)
+Notes: Can borrow 2 more books.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2022-0378
+Name: Ayesha Fernando
+Programme: BSc (Hons) Data Science
+Year / Level: Year 3, Undergraduate
+Enrolled Modules (this semester): ML3010 Machine Learning (repeat audit, not graded), DB3040 Distributed Data Systems, CS3010 Artificial Intelligence (optional elective, not required reading for her)
+Borrowing Limit: 5
+Current Borrowed Books Count: 5
+Currently Borrowed:
+- B010 Hands-On Machine Learning, due 2026-12-05, renewals used 2 (maximum reached)
+- B012 An Introduction to Statistical Learning, due 2026-12-10, renewals used 0
+- B006 Fundamentals of Database Systems, due 2026-12-14, renewals used 0
+- B019 Sapiens, due 2026-12-09, renewals used 1
+- B007 SQL Performance Explained, due 2026-12-11, renewals used 0
+Past Overdue History: None in the last 12 months.
+Unpaid Fines: LKR 0
+Waiting Lists: None
+Account Status: Active (good standing)
+Notes: At borrowing limit. Must return a book before borrowing another.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2024-0021
+Name: Kasun Jayawardena
+Programme: BSc (Hons) Information Systems
+Year / Level: Year 2, Undergraduate
+Enrolled Modules (this semester): DB2020 Database Systems, IS2030 Systems Analysis
+Borrowing Limit: 5
+Current Borrowed Books Count: 1
+Currently Borrowed:
+- B006 Fundamentals of Database Systems, due 2026-11-27, renewals used 0. OVERDUE by 4 days. Fine so far LKR 80 (LKR 20 x 4 days) and rising.
+Past Overdue History: 1 earlier incident. B013 Pride and Prejudice returned 2 days late in August 2026. Fine LKR 40, paid.
+Unpaid Fines: LKR 0 paid balance, plus LKR 80 accruing on the current overdue book
+Waiting Lists: None
+Account Status: Restricted (overdue item). Cannot borrow, renew or join a waiting list until B006 is returned.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2021-0510
+Name: Tharushi Wijesinghe
+Programme: MSc Computer Science (Research), thesis on efficient deep learning
+Year / Level: Postgraduate
+Enrolled Modules (this semester): ML4020 Deep Learning, Thesis Research
+Borrowing Limit: 8
+Current Borrowed Books Count: 6
+Currently Borrowed:
+- B009 Pattern Recognition and Machine Learning, due 2026-12-15, renewals used 0
+- B011 Deep Learning, due 2026-12-04, renewals used 1
+- B021 Artificial Intelligence: A Modern Approach, due 2026-12-18, renewals used 0
+- B008 Designing Data-Intensive Applications, due 2026-12-07, renewals used 1
+- B003 Computer Networking, due 2026-12-16, renewals used 0
+- B012 An Introduction to Statistical Learning, due 2026-12-20, renewals used 0
+Past Overdue History: None in the last 12 months.
+Unpaid Fines: LKR 0
+Waiting Lists: None
+Account Status: Active (good standing)
+Notes: Can borrow 2 more books.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2023-0299
+Name: Mohamed Rizwan
+Programme: BA (Hons) English Literature
+Year / Level: Year 2, Undergraduate
+Enrolled Modules (this semester): LIT2100 World Literature, LIT2200 Sri Lankan Literature
+Borrowing Limit: 5
+Current Borrowed Books Count: 2
+Currently Borrowed:
+- B013 Pride and Prejudice, due 2026-12-06, renewals used 0
+- B016 One Hundred Years of Solitude, due 2026-12-02, renewals used 0
+Past Overdue History: 2 incidents. January 2026, 5 days late, fine LKR 100, paid. September 2026, 6 days late, fine LKR 120, NOT paid.
+Unpaid Fines: LKR 120
+Waiting Lists: None
+Account Status: Active (unpaid fine is below the LKR 500 suspension limit; remind him to pay)
+Notes: Can borrow 3 more books.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2022-0411
+Name: Dilini Rathnayake
+Programme: BA (Hons) History
+Year / Level: Year 3, Undergraduate
+Enrolled Modules (this semester): HIS2300 Modern History of Sri Lanka, HIS2400 Global History
+Borrowing Limit: 5
+Current Borrowed Books Count: 0
+Currently Borrowed: None
+Past Overdue History: 3 incidents. February 2026, 25 days late, fine LKR 500. June 2026, 4 days late, fine LKR 80. October 2026, 7 days late, fine LKR 140. Total LKR 720, of which LKR 70 has been paid.
+Unpaid Fines: LKR 650
+Waiting Lists: None
+Account Status: Suspended (unpaid fines over LKR 500). Cannot borrow, renew or join a waiting list until she pays at least LKR 150, bringing the balance to LKR 500 or less.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2024-0187
+Name: Sahan Gunasekara
+Programme: BSc (Hons) Software Engineering
+Year / Level: Year 2, Undergraduate
+Enrolled Modules (this semester): CS2010 Data Structures and Algorithms, SE2010 Software Construction, CS2050 Operating Systems
+Borrowing Limit: 5
+Current Borrowed Books Count: 2
+Currently Borrowed:
+- B002 Clean Code, due 2026-12-12, renewals used 0
+- B004 Operating System Concepts, due 2026-12-09, renewals used 0
+Past Overdue History: None in the last 12 months.
+Unpaid Fines: LKR 0
+Waiting Lists: B001 Introduction to Algorithms, position 1 of 3 (joined 2026-11-18)
+Account Status: Active (good standing)
+Notes: Can borrow 3 more books.
+
+--------------------------------------------------------------------------------
+STUDENT ID: STU-2023-0056
+Name: Priya Navaratnam
+Programme: BSc (Hons) Data Science
+Year / Level: Year 2, Undergraduate
+Enrolled Modules (this semester): ML3010 Machine Learning (taken early with approval), DS2010 Statistical Learning, DB2020 Database Systems
+Borrowing Limit: 5
+Current Borrowed Books Count: 4
+Currently Borrowed:
+- B010 Hands-On Machine Learning, due 2026-12-13, renewals used 0
+- B006 Fundamentals of Database Systems, due 2026-12-08, renewals used 0
+- B019 Sapiens, due 2026-12-17, renewals used 0
+- B020 Guns, Germs, and Steel, due 2026-12-05, renewals used 2 (maximum reached)
+Past Overdue History: None in the last 12 months.
+Unpaid Fines: LKR 0
+Waiting Lists: B009 Pattern Recognition and Machine Learning, position 1 of 2. B011 Deep Learning, position 2 of 2.
+Account Status: Active (good standing)
+Notes: Can borrow 1 more book. If a waiting-list book becomes ready, she needs a free slot to collect it.
+
+--------------------------------------------------------------------------------
+1.9 QUICK LOOKUP: STUDENT BORROWING SUMMARY
+--------------------------------------------------------------------------------
+- STU-2023-0145 Nimal Perera: 3 of 5 borrowed, 2 slots free, Active
+- STU-2022-0378 Ayesha Fernando: 5 of 5 borrowed, 0 slots free, Active (at limit)
+- STU-2024-0021 Kasun Jayawardena: 1 of 5 borrowed, Restricted (1 overdue book)
+- STU-2021-0510 Tharushi Wijesinghe: 6 of 8 borrowed, 2 slots free, Active
+- STU-2023-0299 Mohamed Rizwan: 2 of 5 borrowed, 3 slots free, Active (LKR 120 unpaid)
+- STU-2022-0411 Dilini Rathnayake: 0 of 5 borrowed, Suspended (LKR 650 unpaid)
+- STU-2024-0187 Sahan Gunasekara: 2 of 5 borrowed, 3 slots free, Active
+- STU-2023-0056 Priya Navaratnam: 4 of 5 borrowed, 1 slot free, Active
+
+
+================================================================================
+SECTION 2: COURSE READING LISTS BY SUBJECT
+================================================================================
+
+Reading list notes:
+- Required: the main textbook for the module. Students taking the module get
+  Tier 1 waiting-list priority for this book.
+- Recommended: useful extra reading.
+- If Unavailable: the approved alternative to suggest when the required book
+  is checked out or reserved.
+
+--------------------------------------------------------------------------------
+2.1 SUBJECT: COMPUTER SCIENCE
+--------------------------------------------------------------------------------
+
+MODULE: CS2010 Data Structures and Algorithms (Year 2)
+Lecturer: Dr. R. Senanayake
+Topics covered: asymptotic analysis, sorting, heaps, hash tables, trees, graph search, shortest paths, dynamic programming
+Required:
+- B001 Introduction to Algorithms, by Cormen, Leiserson, Rivest and Stein. Topics: algorithm analysis, sorting, graph algorithms, dynamic programming.
+Recommended:
+- B022 Algorithm Design, by Jon Kleinberg and Éva Tardos. Topics: greedy algorithms, divide and conquer, network flow.
+- B002 Clean Code, by Robert C. Martin. Topics: writing readable code for programming assignments.
+If Unavailable: B022 Algorithm Design is the approved alternative. The Reading Room reference copy and the e-book of B001 can also be used.
+
+MODULE: CS2040 Computer Networks (Year 2)
+Topics covered: layered architecture, HTTP and DNS, TCP and UDP, IP routing, Wi-Fi, basic network security
+Required:
+- B003 Computer Networking: A Top-Down Approach, by James F. Kurose and Keith W. Ross. Topics: application layer, TCP/IP, routing.
+Recommended:
+- B004 Operating System Concepts, by Silberschatz, Galvin and Gagne. Topics: processes and sockets background.
+If Unavailable: Ask the Librarian Agent for the e-book or an inter-library loan.
+
+MODULE: CS2050 Operating Systems (Year 2)
+Topics covered: processes, threads, scheduling, synchronization, memory management, file systems
+Required:
+- B004 Operating System Concepts, by Silberschatz, Galvin and Gagne.
+Recommended:
+- B003 Computer Networking (for the networking chapters of the OS course).
+If Unavailable: Ask the Librarian Agent.
+
+MODULE: CS3010 Artificial Intelligence (Year 3, elective)
+Topics covered: search, game playing, logic, planning, probabilistic reasoning, intro to learning
+Required:
+- B021 Artificial Intelligence: A Modern Approach, by Stuart Russell and Peter Norvig.
+Recommended:
+- B012 An Introduction to Statistical Learning (for the learning weeks).
+- B010 Hands-On Machine Learning (for lab work).
+If Unavailable: B012 or B010 for the machine-learning weeks only. For search, logic and planning, use the B021 Reading Room reference copy.
+
+MODULE: SE2010 Software Construction (Year 2)
+Topics covered: clean code, refactoring, unit testing, code review
+Required:
+- B002 Clean Code, by Robert C. Martin.
+If Unavailable: Ask the Librarian Agent.
+
+--------------------------------------------------------------------------------
+2.2 SUBJECT: DATABASE SYSTEMS
+--------------------------------------------------------------------------------
+
+MODULE: DB2020 Database Systems (Year 2)
+Lecturer: Ms. S. Abeywickrama
+Topics covered: ER modelling, relational model, SQL, normalization, indexing, transactions
+Required:
+- B005 Database System Concepts, by Silberschatz, Korth and Sudarshan. Topics: relational model, SQL, normalization, transactions.
+Recommended:
+- B006 Fundamentals of Database Systems, by Elmasri and Navathe. Topics: relational algebra, query processing.
+- B007 SQL Performance Explained, by Markus Winand. Topics: indexes and query tuning.
+If Unavailable: B006 Fundamentals of Database Systems is the approved alternative and covers the full syllabus.
+
+MODULE: DB3040 Distributed Data Systems (Year 3)
+Topics covered: replication, partitioning, consistency, distributed transactions, stream processing
+Required:
+- B008 Designing Data-Intensive Applications, by Martin Kleppmann.
+Recommended:
+- B007 SQL Performance Explained.
+If Unavailable: B006 (database fundamentals chapters) and B007 (indexing). Neither fully covers distributed systems; tell the student this.
+
+--------------------------------------------------------------------------------
+2.3 SUBJECT: MACHINE LEARNING
+--------------------------------------------------------------------------------
+
+MODULE: DS2010 Statistical Learning (Year 2)
+Topics covered: regression, classification, cross-validation, regularization, decision trees, clustering
+Required:
+- B012 An Introduction to Statistical Learning, by James, Witten, Hastie and Tibshirani.
+Recommended:
+- B010 Hands-On Machine Learning, by Aurélien Géron (for Python labs).
+If Unavailable: B010 for practical labs.
+
+MODULE: ML3010 Machine Learning (Year 3, open to approved Year 2 Data Science students)
+Lecturer: Prof. K. Rajapaksha
+Topics covered: probability for ML, linear models, kernel methods, Bayesian inference, mixture models
+Required:
+- B009 Pattern Recognition and Machine Learning, by Christopher M. Bishop.
+Recommended:
+- B012 An Introduction to Statistical Learning (easier introduction).
+- B010 Hands-On Machine Learning (practical implementation).
+If Unavailable: B012 An Introduction to Statistical Learning is the approved alternative.
+
+MODULE: ML4020 Deep Learning (Year 4 and Postgraduate)
+Topics covered: feedforward networks, optimization, CNNs, RNNs, regularization, generative models
+Required:
+- B011 Deep Learning, by Ian Goodfellow, Yoshua Bengio and Aaron Courville.
+Recommended:
+- B010 Hands-On Machine Learning (Keras and TensorFlow chapters).
+If Unavailable: B010 for practical work, plus the free online edition of B011 linked from the library digital portal.
+
+--------------------------------------------------------------------------------
+2.4 SUBJECT: LITERATURE
+--------------------------------------------------------------------------------
+
+MODULE: LIT2100 World Literature (Year 2)
+Topics covered: the novel across cultures, colonialism and postcolonialism, magical realism, social satire
+Required:
+- B016 One Hundred Years of Solitude, by Gabriel García Márquez. Topics: magical realism, family saga.
+- B014 Things Fall Apart, by Chinua Achebe. Topics: postcolonial literature, tradition and change.
+Recommended:
+- B013 Pride and Prejudice, by Jane Austen. Topics: irony, class and marriage.
+If Unavailable: If B016 is out, students should read B014 first (approved alternative for the first assignment) and join the B016 waiting list.
+
+MODULE: LIT2200 Sri Lankan Literature (Year 2)
+Topics covered: Sinhala and Sri Lankan English fiction, village and coastal life, coming-of-age narratives
+Required:
+- B015 Madol Doova, by Martin Wickramasinghe. Topics: coming-of-age, southern coastal life. Available in Sinhala and in English translation.
+Recommended:
+- B014 Things Fall Apart (for comparative essay on tradition and change).
+If Unavailable: Ask the Librarian Agent; this title usually has several copies free.
+
+--------------------------------------------------------------------------------
+2.5 SUBJECT: HISTORY
+--------------------------------------------------------------------------------
+
+MODULE: HIS2300 Modern History of Sri Lanka (Year 2 and 3)
+Topics covered: colonial rule, nationalist movements, independence in 1948, post-independence politics
+Required:
+- B017 A History of Sri Lanka, by K. M. de Silva.
+Recommended:
+- B019 Sapiens (for broad context only, not Sri Lanka-specific).
+If Unavailable: Reading Room reference copy of B017.
+
+MODULE: HIS2400 Global History (Year 3)
+Topics covered: trade networks, empires, the spread of agriculture and technology, global inequality
+Required:
+- B018 The Silk Roads: A New History of the World, by Peter Frankopan.
+Recommended:
+- B019 Sapiens: A Brief History of Humankind, by Yuval Noah Harari.
+- B020 Guns, Germs, and Steel, by Jared Diamond.
+If Unavailable: B019 Sapiens is the approved alternative. B020 is a good second choice.
+
+
+================================================================================
+SECTION 3: RECOMMENDED BOOKS BY SUBJECT (QUICK LOOKUP)
+================================================================================
+
+3.1 Computer Science
+- Beginner friendly: B002 Clean Code (Robert C. Martin); B003 Computer Networking (Kurose and Ross)
+- Core textbooks: B001 Introduction to Algorithms (Cormen et al.); B004 Operating System Concepts (Silberschatz et al.); B022 Algorithm Design (Kleinberg and Tardos)
+- Advanced: B021 Artificial Intelligence: A Modern Approach (Russell and Norvig)
+
+3.2 Database Systems
+- Core textbooks: B005 Database System Concepts (Silberschatz, Korth, Sudarshan); B006 Fundamentals of Database Systems (Elmasri and Navathe)
+- Practical SQL: B007 SQL Performance Explained (Markus Winand)
+- Advanced: B008 Designing Data-Intensive Applications (Martin Kleppmann)
+
+3.3 Machine Learning
+- Beginner friendly: B012 An Introduction to Statistical Learning (James et al.); B010 Hands-On Machine Learning (Aurélien Géron)
+- Advanced theory: B009 Pattern Recognition and Machine Learning (Christopher M. Bishop); B011 Deep Learning (Goodfellow, Bengio, Courville)
+
+3.4 Literature
+- Classic English novel: B013 Pride and Prejudice (Jane Austen)
+- World and postcolonial: B014 Things Fall Apart (Chinua Achebe); B016 One Hundred Years of Solitude (Gabriel García Márquez)
+- Sri Lankan: B015 Madol Doova (Martin Wickramasinghe)
+
+3.5 History
+- Sri Lanka: B017 A History of Sri Lanka (K. M. de Silva)
+- Global and big-picture: B018 The Silk Roads (Peter Frankopan); B019 Sapiens (Yuval Noah Harari); B020 Guns, Germs, and Steel (Jared Diamond)
+
+
+================================================================================
+SECTION 4: BORROWING RULES QUICK REFERENCE (STUDENT-FACING SUMMARY)
+================================================================================
+
+Note: This is a summary for explaining rules to students. The Librarian Agent
+makes the final decision using library_catalog_and_policies.txt.
+
+- Borrowing limit: Undergraduate 5 books, Postgraduate 8 books, Foundation 3 books.
+- Loan period: 14 days.
+- Renewals: Up to 2 per loan. Each renewal adds 14 days to the current due date.
+- Renewal window: From 3 days before the due date up to the due date itself.
+- Renewal is refused if: the book is overdue, the student has another overdue
+  book, someone is on the waiting list for that book, the loan was already
+  renewed twice, unpaid fines are over LKR 500, or the account is Restricted
+  or Suspended.
+- Overdue fine: LKR 20 per day per book, up to LKR 1,000 per book.
+- Restricted account: has an overdue book. Cannot borrow, renew or join a
+  waiting list until it is returned.
+- Suspended account: unpaid fines over LKR 500. Cannot borrow, renew or join a
+  waiting list until the balance is LKR 500 or less.
+- Waiting lists: Up to 3 at a time. Priority goes first to students for whom
+  the book is required reading, then to postgraduate thesis needs, then to
+  everyone else, and within each group by join date.
+- Hold Shelf: When your turn comes, you have 3 days to collect the book from
+  Hold Shelf H at the Ground Floor Circulation Desk.
+
+
+================================================================================
+SECTION 5: COMMON STUDENT REQUESTS AND SCENARIOS
+================================================================================
+
+How to read each scenario:
+- Request: example of what the student might type (English or Sinhala/English mix).
+- Student: the student profile used.
+- Checks: what the Student Agent and Librarian Agent verify.
+- Outcome: the correct decision.
+- Sample Response: a model answer to the student.
+
+--------------------------------------------------------------------------------
+SCENARIO 1: BORROWING A NEW BOOK (ELIGIBLE, BOOK AVAILABLE)
+--------------------------------------------------------------------------------
+Request: "I need Algorithm Design by Kleinberg for CS2010. Can I borrow it?"
+Student: STU-2023-0145 Nimal Perera
+Checks:
+- Account Status: Active. No overdue books. Unpaid fines LKR 0.
+- Borrowed count: 3 of 5, so 2 slots free.
+- Handoff to Librarian Agent: B022 Status Available, 2 copies free.
+Outcome: Approved.
+Sample Response: "Yes, you can borrow it. Algorithm Design (B022) has 2 copies available on Level 2, CS Section, Rack A1, Shelf 4 (Call No. 005.1 KLE). Check it out at the Ground Floor kiosk. It will be due on 2026-12-15, and you will then have 4 of your 5 books."
+
+--------------------------------------------------------------------------------
+SCENARIO 2: BORROWING WHEN AT THE LIMIT
+--------------------------------------------------------------------------------
+Request: "Can I take Pride and Prejudice for my elective reading?"
+Student: STU-2022-0378 Ayesha Fernando
+Checks:
+- Account Status: Active.
+- Borrowed count: 5 of 5. No free slots.
+- B013 is Available (3 copies).
+Outcome: Refused until she returns a book.
+Sample Response: "Pride and Prejudice (B013) is available, but you already have 5 books, which is the undergraduate limit. If you return one book first, you can borrow it right away. Hands-On Machine Learning (B010) is due on 2026-12-05 and cannot be renewed again, so returning that one may be the easiest option."
+
+--------------------------------------------------------------------------------
+SCENARIO 3: BORROWING WITH AN OVERDUE BOOK
+--------------------------------------------------------------------------------
+Request: "Mata 'Database System Concepts' book eka borrow karanna puluwanda? DB2020 assignment ekata ona."
+(Meaning: "Can I borrow Database System Concepts? I need it for my DB2020 assignment.")
+Student: STU-2024-0021 Kasun Jayawardena
+Checks:
+- Account Status: Restricted. B006 was due 2026-11-27 and is 4 days overdue.
+- B005 is Reserved anyway (copy on Hold Shelf for another student).
+Outcome: Refused. Account is Restricted.
+Sample Response: "Sorry Kasun, you can't borrow right now because Fundamentals of Database Systems (B006) was due on 2026-11-27 and is 4 days overdue. The fine so far is LKR 80 and increases by LKR 20 each day. Once you return it, your account goes back to Active. Also note that Database System Concepts (B005) is currently reserved for another student. After you return B006, you can join the B005 waiting list. B006 itself is the approved alternative for DB2020, so you could also borrow it again from the next day if a copy is free."
+
+--------------------------------------------------------------------------------
+SCENARIO 4: BORROWING WITH UNPAID FINES OVER THE LIMIT
+--------------------------------------------------------------------------------
+Request: "I want to borrow A History of Sri Lanka for HIS2300."
+Student: STU-2022-0411 Dilini Rathnayake
+Checks:
+- Account Status: Suspended. Unpaid fines LKR 650 (limit LKR 500).
+- B017 is Available (1 copy).
+Outcome: Refused until fines are paid down.
+Sample Response: "A History of Sri Lanka (B017) has 1 copy available, but your account is suspended because your unpaid fines are LKR 650. If you pay at least LKR 150 at the Circulation Desk or through the online portal, your balance will be LKR 500 and you can borrow again. Meanwhile, you can read the reference copy in the Ground Floor Reading Room."
+
+--------------------------------------------------------------------------------
+SCENARIO 5: RENEWING A BOOK (APPROVED)
+--------------------------------------------------------------------------------
+Request: "Please renew my Operating Systems book."
+Student: STU-2023-0145 Nimal Perera
+Checks:
+- B004 due 2026-12-03. Today is 2026-12-01, which is inside the 3-day renewal window.
+- Renewals used: 1 of 2.
+- No overdue books, no unpaid fines, Account Active.
+- Librarian Agent: B004 has no waiting list.
+Outcome: Approved.
+Sample Response: "Done. Operating System Concepts (B004) is renewed. Your new due date is 2026-12-17 (the old due date of 2026-12-03 plus 14 days). This was your last renewal (2 of 2), so it must be returned by 2026-12-17."
+
+--------------------------------------------------------------------------------
+SCENARIO 6: RENEWAL DENIED - MAXIMUM RENEWALS REACHED
+--------------------------------------------------------------------------------
+Request: "Can I extend Hands-On Machine Learning again? I'm still using it."
+Student: STU-2022-0378 Ayesha Fernando
+Checks:
+- B010 due 2026-12-05, renewals used 2 of 2.
+Outcome: Denied (rule R4, maximum renewals).
+Sample Response: "I can't renew Hands-On Machine Learning (B010) again because it has already been renewed twice, which is the maximum. Please return it by 2026-12-05. You can borrow it again from the next day if a copy is free and no one is waiting. An Introduction to Statistical Learning (B012), which you already have, covers many of the same topics."
+
+--------------------------------------------------------------------------------
+SCENARIO 7: RENEWAL DENIED - ANOTHER STUDENT IS WAITING
+--------------------------------------------------------------------------------
+Request: "Renew the Deep Learning book please, I need it for my thesis."
+Student: STU-2021-0510 Tharushi Wijesinghe
+Checks:
+- B011 due 2026-12-04, inside renewal window. Renewals used 1 of 2.
+- Librarian Agent: B011 has a waiting list of 2 students.
+Outcome: Denied (rule R3, active waiting list).
+Sample Response: "I'm sorry, Deep Learning (B011) can't be renewed because other students are on the waiting list. Please return it by 2026-12-04. If you still need it, you can join the waiting list after returning it, and as a thesis student you'll be placed in priority Tier 2. In the meantime, the library digital portal links to a free online edition of the book, and Hands-On Machine Learning (B010) has practical neural network chapters."
+
+--------------------------------------------------------------------------------
+SCENARIO 8: RENEWAL REQUESTED TOO EARLY
+--------------------------------------------------------------------------------
+Request: "Can I renew Designing Data-Intensive Applications now so I don't forget?"
+Student: STU-2021-0510 Tharushi Wijesinghe
+Checks:
+- B008 due 2026-12-07. Renewal window opens 2026-12-04.
+- Renewals used 1 of 2. No waiting list for B008.
+Outcome: Not yet (rule R8).
+Sample Response: "It's a little early. You can renew Designing Data-Intensive Applications (B008) from 2026-12-04 until its due date, 2026-12-07. No one is waiting for it right now, so it should be renewable then. If renewed on time, the new due date will be 2026-12-21. You'll also get a reminder 2 days before the due date."
+
+--------------------------------------------------------------------------------
+SCENARIO 9: RENEWAL DENIED - WAITING LIST (LITERATURE)
+--------------------------------------------------------------------------------
+Request: "One Hundred Years of Solitude eka renew karanna. Mama thama iwara kale na."
+(Meaning: "Renew One Hundred Years of Solitude. I haven't finished it yet.")
+Student: STU-2023-0299 Mohamed Rizwan
+Checks:
+- B016 due 2026-12-02, inside the renewal window. Renewals used 0.
+- Librarian Agent: B016 has 1 student on the waiting list.
+- Unpaid fines LKR 120 (below limit, so not the reason).
+Outcome: Denied (rule R3).
+Sample Response: "Sorry Rizwan, One Hundred Years of Solitude (B016) can't be renewed because another student is waiting for it. Please return it by 2026-12-02 to avoid a fine. You can join the waiting list again after returning it. For LIT2100, Things Fall Apart (B014) is the approved alternative and has 2 copies available on Level 1, LIT Section, Rack D2, Shelf 1. Also a reminder: you have an unpaid fine of LKR 120 from September."
+
+--------------------------------------------------------------------------------
+SCENARIO 10: BOOK OUT OF STOCK - JOIN WAITING LIST AND GET AN ALTERNATIVE
+--------------------------------------------------------------------------------
+Request: "Introduction to Algorithms ekak thiyenawada? When can I get it?"
+(Meaning: "Is Introduction to Algorithms available? When can I get it?")
+Student: STU-2023-0145 Nimal Perera
+Checks:
+- Librarian Agent: B001 Status Checked Out, 0 of 5 available, next return expected 2026-12-04.
+- Nimal is already on the B001 waiting list at position 2 of 3.
+Outcome: Give queue status and suggest the approved alternative.
+Sample Response: "All 5 copies of Introduction to Algorithms (B001) are on loan. You are already number 2 on the waiting list, and the next copy is expected around 2026-12-04, so you should be notified soon after the first student collects theirs. Until then, Algorithm Design (B022) is the approved alternative for CS2010 and has 2 copies on Level 2, CS Section, Rack A1, Shelf 4. You can also read the B001 reference copy in the Reading Room or use the e-book on the digital portal."
+
+--------------------------------------------------------------------------------
+SCENARIO 11: BOOK OUT OF STOCK - MACHINE LEARNING ALTERNATIVE
+--------------------------------------------------------------------------------
+Request: "Bishop's Pattern Recognition book is out. What should I read for ML3010 meanwhile?"
+Student: STU-2023-0056 Priya Navaratnam
+Checks:
+- Librarian Agent: B009 Checked Out, next return 2026-12-08. Priya is position 1.
+- Priya has 4 of 5 borrowed, so 1 free slot.
+- Approved alternative B012 is Available (2 copies).
+Outcome: Confirm queue position and suggest B012, warning about her last free slot.
+Sample Response: "You're first on the waiting list for Pattern Recognition and Machine Learning (B009), and a copy is expected around 2026-12-08. For now, An Introduction to Statistical Learning (B012) is the approved alternative for ML3010 and is available on Level 3, ML Section, Rack C1, Shelf 3. One thing to keep in mind: you have 4 of 5 books, so if you borrow B012 now, you'll need to return a book before you can collect B009. Guns, Germs, and Steel (B020) is due on 2026-12-05 and can't be renewed again, so returning it would free a slot."
+
+--------------------------------------------------------------------------------
+SCENARIO 12: CHECKING BORROWING LIMIT
+--------------------------------------------------------------------------------
+Request: "How many more books can I borrow?"
+Student: STU-2021-0510 Tharushi Wijesinghe
+Checks:
+- Postgraduate limit 8. Currently borrowed 6.
+Outcome: Inform.
+Sample Response: "As a postgraduate student you can have up to 8 books, and you currently have 6, so you can borrow 2 more. Your next due date is 2026-12-04 for Deep Learning (B011)."
+
+--------------------------------------------------------------------------------
+SCENARIO 13: JOINING A WAITING LIST WHILE AT THE LIMIT
+--------------------------------------------------------------------------------
+Request: "Put me on the waiting list for the Russell and Norvig AI book."
+Student: STU-2022-0378 Ayesha Fernando
+Checks:
+- Account Active. Waiting-list entries 0 of 3.
+- Librarian Agent: B021 Checked Out, 2 students waiting.
+- CS3010 is an optional elective for Ayesha, so she is Tier 3. One Tier 3 student joined earlier.
+Outcome: Added at position 3, with a reminder about her limit.
+Sample Response: "Done. You're number 3 on the waiting list for Artificial Intelligence: A Modern Approach (B021). The next copy is expected around 2026-12-06. Since you currently have 5 of 5 books, please make sure you return one before your copy is ready, because you'll have only 3 days to collect it from Hold Shelf H."
+
+--------------------------------------------------------------------------------
+SCENARIO 14: FINDING A BOOK ON THE SHELF
+--------------------------------------------------------------------------------
+Request: "Where can I find Madol Doova? English translation ekak ona."
+(Meaning: "Where can I find Madol Doova? I need the English translation.")
+Student: STU-2023-0299 Mohamed Rizwan
+Checks:
+- Account Active, 2 of 5 borrowed, unpaid fine LKR 120 (allowed).
+- Librarian Agent: B015 Available, 4 of 5 copies free. 2 copies are English translations.
+Outcome: Give location; confirm he may borrow.
+Sample Response: "Madol Doova (B015) is on Level 1, LIT Section, Rack D3, Shelf 4 (Call No. 891.483 WIC). The library holds both Sinhala copies and English translations, so check the cover for the English edition. If none is on the shelf, ask at the Circulation Desk. You can borrow it, and you'd then have 3 of 5 books. Please also remember to clear your LKR 120 fine."
+
+--------------------------------------------------------------------------------
+SCENARIO 15: STATUS CHECK ON A WAITING-LIST BOOK
+--------------------------------------------------------------------------------
+Request: "Algorithms book eka ready da? I'm on the waiting list."
+(Meaning: "Is the Algorithms book ready? I'm on the waiting list.")
+Student: STU-2024-0187 Sahan Gunasekara
+Checks:
+- Sahan is position 1 for B001. No copy returned yet; next expected 2026-12-04.
+- He has 2 of 5 books, so he has free slots.
+Outcome: Inform.
+Sample Response: "Not yet, Sahan. You're first in line for Introduction to Algorithms (B001), and the next copy is expected around 2026-12-04. You'll get an email and SMS when it's on Hold Shelf H, and you'll have 3 days to collect it. You have 3 free slots, so you're all set to pick it up."
+
+--------------------------------------------------------------------------------
+SCENARIO 16: ASKING FOR RECOMMENDATIONS
+--------------------------------------------------------------------------------
+Request: "I'm new to machine learning. Which book should I start with?"
+Student: STU-2023-0145 Nimal Perera
+Checks:
+- Use SECTION 3.3. Nimal takes DS2010 and already has B012.
+- B010 is Available (1 copy).
+Outcome: Recommend.
+Sample Response: "Since you already have An Introduction to Statistical Learning (B012), that's the best place to start for the theory. For hands-on Python practice, Hands-On Machine Learning (B010) is a great companion, and 1 copy is available now on Level 3, ML Section, Rack C1, Shelf 5. Once you're comfortable, Pattern Recognition and Machine Learning (B009) is the more advanced next step."
+
+
+================================================================================
+SECTION 6: STUDENT AGENT RESPONSE GUIDELINES AND HANDOFF RULES
+================================================================================
+
+6.1 What the Student Agent Handles Directly
+- Identifying the student from their student ID and reading their profile.
+- Explaining borrowing limits, current loans, due dates and fines.
+- Explaining course reading lists and recommending books by subject.
+- Answering in the student's language style (English, or Sinhala/English mix
+  if the student writes that way).
+
+6.2 When to Hand Off to the Librarian Agent
+- Live availability, status, copy counts or shelf location of a book.
+- Approving or denying a borrow or renewal.
+- Adding a student to a waiting list or giving queue position.
+- Choosing an approved alternative when a book is unavailable.
+
+6.3 Information to Pass in a Handoff
+- Student ID, programme, level and enrolled modules.
+- Current borrowed count and borrowing limit.
+- Account status, overdue items and unpaid fines.
+- The BOOK ID (or title) and the action requested: borrow, renew, waiting list,
+  availability, location or alternative.
+
+6.4 Response Style
+- Start with the direct answer (yes, no or not yet).
+- Give the reason in one sentence.
+- Give the next step: due date, shelf location, fine amount or alternative.
+- Always use the BOOK ID with the title so the student can find it easily.
+- Never share other students' names, IDs, fines or queue details.
+
+
+================================================================================
+SECTION 7: FREQUENTLY ASKED QUESTIONS
+================================================================================
+
+Q: How long can I keep a book?
+A: 14 days, plus up to 2 renewals of 14 days each if no one is waiting.
+
+Q: Do waiting-list books count toward my limit?
+A: No, only books you have actually borrowed count. You need a free slot when you collect a held book.
+
+Q: What happens if I don't collect a held book in 3 days?
+A: The hold expires and the book goes to the next student. Two expired holds in one semester block you from waiting lists for 30 days.
+
+Q: Can I return books when my account is suspended?
+A: Yes. Returning is always allowed.
+
+Q: Can I borrow a Reading Room copy?
+A: No. Reference copies can only be read inside the Ground Floor Reading Room.
+
+Q: Mage fine eka kohomada gewanne? (How do I pay my fine?)
+A: At the Circulation Desk during opening hours, or through the library online portal.
+
+Q: What if no alternative book is available?
+A: Ask for the Reading Room reference copy, the e-book on the digital portal, or an inter-library loan (5 to 10 working days).
