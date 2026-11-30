@@ -1,0 +1,686 @@
+================================================================================
+LIBRARY CATALOG AND POLICIES - LIBRARIAN AGENT KNOWLEDGE BASE
+================================================================================
+Library: Greenfield University Library (fictional institution, sample data)
+File: library_catalog_and_policies.txt
+Data snapshot date: 2026-12-01
+Owner agent: Librarian Agent
+Related file: student_reading_guide.txt (used by the Student Agent)
+Currency: Sri Lankan Rupees (LKR)
+
+Purpose of this file:
+- This file is the authoritative source for book availability, shelf locations,
+  borrowing rules, renewal rules, fines, waiting lists and alternative-book rules.
+- If the Student Agent's information conflicts with this file, this file wins.
+- Each section starts with a "SECTION" header and each book record starts with
+  "BOOK ID:" so the file can be split cleanly into chunks.
+
+
+================================================================================
+SECTION 1: LIBRARY OVERVIEW AND LOCATIONS
+================================================================================
+
+1.1 Opening Hours
+- Monday to Friday: 8:00 AM to 8:00 PM
+- Saturday: 9:00 AM to 4:00 PM
+- Sunday and public holidays (including Poya days): Closed
+- Self-service return chute at the main entrance is open 24 hours. Books
+  returned through the chute are checked in on the next working morning but
+  are credited with the date they were dropped.
+
+1.2 Floor and Section Map
+- Ground Floor: Circulation Desk, Hold Shelf (Shelf H), Reading Room
+  (reference copies, not for loan), Self-checkout kiosks.
+- Level 1: Literature and Languages (LIT section), History (HIS section).
+- Level 2: Computer Science (CS section), Database Systems (DB section).
+- Level 3: Machine Learning and Data Science (ML section), group study rooms.
+
+1.3 Shelf Location Format
+- Format: Level, Section, Rack, Shelf, Call Number.
+- Example: "Level 2, CS Section, Rack A1, Shelf 3, Call No. 005.1 COR"
+  means Level 2, Computer Science section, rack A1, third shelf from the top.
+
+1.4 Status Definitions
+- Available: At least one copy is on the open shelf and can be borrowed now.
+- Checked Out: All loanable copies are on loan. A student can join the
+  waiting list.
+- Reserved: No copy is free for general borrowing because a returned copy is
+  being held on the Hold Shelf for the student at the top of the waiting list.
+  Other students can join the waiting list.
+- Reference Only: Copy may be read inside the Reading Room only. Not for loan.
+
+
+================================================================================
+SECTION 2: LIBRARY BOOK CATALOG
+================================================================================
+
+Catalog notes:
+- "Total Copies" counts loanable copies only. Reference copies are listed in
+  the Notes field and are never counted as available for loan.
+- "Waiting List" gives the number of students currently waiting. The full
+  queue for each book is in SECTION 7.
+- "Similar / Alternative Books" lists the approved alternatives used under the
+  rules in SECTION 8.
+- Students who hold copies but are not described in student_reading_guide.txt
+  are other library members. Their details are not part of this dataset.
+
+--------------------------------------------------------------------------------
+2.1 CATEGORY: COMPUTER SCIENCE
+--------------------------------------------------------------------------------
+
+BOOK ID: B001
+Title: Introduction to Algorithms (4th Edition)
+Author(s): Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein
+Category: Computer Science
+Topics: algorithm analysis, sorting, graph algorithms, dynamic programming, data structures
+Loan Type: Standard (14 days)
+Total Copies: 5
+Available Copies: 0
+Status: Checked Out
+Shelf Location: Level 2, CS Section, Rack A1, Shelf 3, Call No. 005.1 COR
+Waiting List: 3 students
+Next Expected Return: 2026-12-04
+Similar / Alternative Books: B022 (Algorithm Design), B002 (Clean Code, for coding practice only)
+Notes: 1 extra reference copy in the Ground Floor Reading Room (Reference Only). E-book
+access for 3 simultaneous users through the library digital portal.
+
+BOOK ID: B002
+Title: Clean Code: A Handbook of Agile Software Craftsmanship
+Author(s): Robert C. Martin
+Category: Computer Science
+Topics: code quality, naming, functions, refactoring, unit testing
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 2
+Status: Available
+Shelf Location: Level 2, CS Section, Rack A1, Shelf 7, Call No. 005.1 MAR
+Waiting List: 0 students
+Similar / Alternative Books: B022 (Algorithm Design, for problem solving)
+Notes: None.
+
+BOOK ID: B003
+Title: Computer Networking: A Top-Down Approach (8th Edition)
+Author(s): James F. Kurose, Keith W. Ross
+Category: Computer Science
+Topics: application layer, TCP/IP, routing, link layer, network security
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 1
+Status: Available
+Shelf Location: Level 2, CS Section, Rack A2, Shelf 2, Call No. 004.6 KUR
+Waiting List: 0 students
+Similar / Alternative Books: B004 (Operating System Concepts, for systems background)
+Notes: Only 1 copy left. Suggest the student borrows it promptly.
+
+BOOK ID: B004
+Title: Operating System Concepts (10th Edition)
+Author(s): Abraham Silberschatz, Peter B. Galvin, Greg Gagne
+Category: Computer Science
+Topics: processes, threads, CPU scheduling, memory management, file systems
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 2
+Status: Available
+Shelf Location: Level 2, CS Section, Rack A2, Shelf 5, Call No. 005.43 SIL
+Waiting List: 0 students
+Similar / Alternative Books: B003 (Computer Networking)
+Notes: None.
+
+BOOK ID: B021
+Title: Artificial Intelligence: A Modern Approach (4th Edition)
+Author(s): Stuart Russell, Peter Norvig
+Category: Computer Science
+Topics: search, knowledge representation, planning, probabilistic reasoning, intro to machine learning
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 0
+Status: Checked Out
+Shelf Location: Level 2, CS Section, Rack A3, Shelf 1, Call No. 006.3 RUS
+Waiting List: 2 students
+Next Expected Return: 2026-12-06
+Similar / Alternative Books: B012 (An Introduction to Statistical Learning), B010 (Hands-On Machine Learning)
+Notes: 1 reference copy in the Reading Room (Reference Only).
+
+BOOK ID: B022
+Title: Algorithm Design
+Author(s): Jon Kleinberg, Éva Tardos
+Category: Computer Science
+Topics: greedy algorithms, divide and conquer, dynamic programming, network flow, NP-completeness
+Loan Type: Standard (14 days)
+Total Copies: 3
+Available Copies: 2
+Status: Available
+Shelf Location: Level 2, CS Section, Rack A1, Shelf 4, Call No. 005.1 KLE
+Waiting List: 0 students
+Similar / Alternative Books: B001 (Introduction to Algorithms)
+Notes: Approved course alternative for CS2010 when B001 is unavailable.
+
+--------------------------------------------------------------------------------
+2.2 CATEGORY: DATABASE SYSTEMS
+--------------------------------------------------------------------------------
+
+BOOK ID: B005
+Title: Database System Concepts (7th Edition)
+Author(s): Abraham Silberschatz, Henry F. Korth, S. Sudarshan
+Category: Database Systems
+Topics: relational model, SQL, ER modelling, normalization, transactions, indexing
+Loan Type: Standard (14 days)
+Total Copies: 5
+Available Copies: 0
+Status: Reserved
+Shelf Location: Level 2, DB Section, Rack B1, Shelf 1, Call No. 005.74 SIL
+Waiting List: 2 students (1 copy on Hold Shelf H for position 1)
+Next Expected Return: 2026-12-05
+Similar / Alternative Books: B006 (Fundamentals of Database Systems), B007 (SQL Performance Explained)
+Notes: 1 reference copy in the Reading Room (Reference Only).
+
+BOOK ID: B006
+Title: Fundamentals of Database Systems (7th Edition)
+Author(s): Ramez Elmasri, Shamkant B. Navathe
+Category: Database Systems
+Topics: relational algebra, SQL, normalization, query processing, transactions, NoSQL overview
+Loan Type: Standard (14 days)
+Total Copies: 5
+Available Copies: 2
+Status: Available
+Shelf Location: Level 2, DB Section, Rack B1, Shelf 4, Call No. 005.74 ELM
+Waiting List: 0 students
+Similar / Alternative Books: B005 (Database System Concepts)
+Notes: Approved course alternative for DB2020 when B005 is unavailable.
+
+BOOK ID: B007
+Title: SQL Performance Explained
+Author(s): Markus Winand
+Category: Database Systems
+Topics: indexing, B-tree indexes, execution plans, query tuning, joins
+Loan Type: Standard (14 days)
+Total Copies: 2
+Available Copies: 1
+Status: Available
+Shelf Location: Level 2, DB Section, Rack B2, Shelf 2, Call No. 005.756 WIN
+Waiting List: 0 students
+Similar / Alternative Books: B006 (Fundamentals of Database Systems), B008 (Designing Data-Intensive Applications)
+Notes: None.
+
+BOOK ID: B008
+Title: Designing Data-Intensive Applications
+Author(s): Martin Kleppmann
+Category: Database Systems
+Topics: replication, partitioning, distributed transactions, stream processing, data models
+Loan Type: Standard (14 days)
+Total Copies: 3
+Available Copies: 0
+Status: Checked Out
+Shelf Location: Level 2, DB Section, Rack B2, Shelf 5, Call No. 005.74 KLE
+Waiting List: 0 students
+Next Expected Return: 2026-12-07
+Similar / Alternative Books: B006 (Fundamentals of Database Systems), B007 (SQL Performance Explained)
+Notes: No one is waiting, so current borrowers may renew if otherwise eligible.
+
+--------------------------------------------------------------------------------
+2.3 CATEGORY: MACHINE LEARNING
+--------------------------------------------------------------------------------
+
+BOOK ID: B009
+Title: Pattern Recognition and Machine Learning
+Author(s): Christopher M. Bishop
+Category: Machine Learning
+Topics: probability, Bayesian methods, linear models, kernel methods, graphical models
+Loan Type: Standard (14 days)
+Total Copies: 3
+Available Copies: 0
+Status: Checked Out
+Shelf Location: Level 3, ML Section, Rack C1, Shelf 2, Call No. 006.31 BIS
+Waiting List: 2 students
+Next Expected Return: 2026-12-08
+Similar / Alternative Books: B012 (An Introduction to Statistical Learning), B010 (Hands-On Machine Learning)
+Notes: None.
+
+BOOK ID: B010
+Title: Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow (3rd Edition)
+Author(s): Aurélien Géron
+Category: Machine Learning
+Topics: practical ML, scikit-learn, neural networks, Keras, model training and evaluation
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 1
+Status: Available
+Shelf Location: Level 3, ML Section, Rack C1, Shelf 5, Call No. 006.31 GER
+Waiting List: 0 students
+Similar / Alternative Books: B012 (An Introduction to Statistical Learning), B011 (Deep Learning)
+Notes: Only 1 copy left.
+
+BOOK ID: B011
+Title: Deep Learning
+Author(s): Ian Goodfellow, Yoshua Bengio, Aaron Courville
+Category: Machine Learning
+Topics: neural networks, optimization, CNNs, RNNs, regularization, generative models
+Loan Type: Standard (14 days)
+Total Copies: 3
+Available Copies: 0
+Status: Reserved
+Shelf Location: Level 3, ML Section, Rack C2, Shelf 1, Call No. 006.31 GOO
+Waiting List: 2 students (1 copy on Hold Shelf H for position 1)
+Next Expected Return: 2026-12-04
+Similar / Alternative Books: B010 (Hands-On Machine Learning), B012 (An Introduction to Statistical Learning)
+Notes: A free online edition is linked from the library digital portal.
+
+BOOK ID: B012
+Title: An Introduction to Statistical Learning (2nd Edition)
+Author(s): Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani
+Category: Machine Learning
+Topics: linear regression, classification, resampling, tree-based methods, unsupervised learning
+Loan Type: Standard (14 days)
+Total Copies: 5
+Available Copies: 2
+Status: Available
+Shelf Location: Level 3, ML Section, Rack C1, Shelf 3, Call No. 519.5 JAM
+Waiting List: 0 students
+Similar / Alternative Books: B009 (Pattern Recognition and Machine Learning), B010 (Hands-On Machine Learning)
+Notes: Approved course alternative for ML3010 when B009 is unavailable.
+
+--------------------------------------------------------------------------------
+2.4 CATEGORY: LITERATURE
+--------------------------------------------------------------------------------
+
+BOOK ID: B013
+Title: Pride and Prejudice
+Author(s): Jane Austen
+Category: Literature
+Topics: 19th-century English novel, class, marriage, irony, social manners
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 3
+Status: Available
+Shelf Location: Level 1, LIT Section, Rack D1, Shelf 2, Call No. 823.7 AUS
+Waiting List: 0 students
+Similar / Alternative Books: B014 (Things Fall Apart)
+Notes: None.
+
+BOOK ID: B014
+Title: Things Fall Apart
+Author(s): Chinua Achebe
+Category: Literature
+Topics: postcolonial literature, Igbo society, colonialism, tradition and change
+Loan Type: Standard (14 days)
+Total Copies: 3
+Available Copies: 2
+Status: Available
+Shelf Location: Level 1, LIT Section, Rack D2, Shelf 1, Call No. 823.914 ACH
+Waiting List: 0 students
+Similar / Alternative Books: B016 (One Hundred Years of Solitude), B013 (Pride and Prejudice)
+Notes: Approved course alternative for LIT2100 when B016 is unavailable.
+
+BOOK ID: B015
+Title: Madol Doova
+Author(s): Martin Wickramasinghe
+Category: Literature
+Topics: Sri Lankan literature, coming-of-age, southern coastal life, Sinhala novel (English translation also held)
+Loan Type: Standard (14 days)
+Total Copies: 5
+Available Copies: 4
+Status: Available
+Shelf Location: Level 1, LIT Section, Rack D3, Shelf 4, Call No. 891.483 WIC
+Waiting List: 0 students
+Similar / Alternative Books: B014 (Things Fall Apart)
+Notes: 3 copies are in Sinhala and 2 are the English translation. Ask the student which language they need.
+
+BOOK ID: B016
+Title: One Hundred Years of Solitude
+Author(s): Gabriel García Márquez
+Category: Literature
+Topics: magical realism, Latin American literature, family saga, memory and time
+Loan Type: Standard (14 days)
+Total Copies: 2
+Available Copies: 0
+Status: Checked Out
+Shelf Location: Level 1, LIT Section, Rack D2, Shelf 5, Call No. 863.64 GAR
+Waiting List: 1 student
+Next Expected Return: 2026-12-02
+Similar / Alternative Books: B014 (Things Fall Apart), B013 (Pride and Prejudice)
+Notes: None.
+
+--------------------------------------------------------------------------------
+2.5 CATEGORY: HISTORY
+--------------------------------------------------------------------------------
+
+BOOK ID: B017
+Title: A History of Sri Lanka
+Author(s): K. M. de Silva
+Category: History
+Topics: ancient kingdoms, colonial period, independence, modern Sri Lankan politics
+Loan Type: Standard (14 days)
+Total Copies: 3
+Available Copies: 1
+Status: Available
+Shelf Location: Level 1, HIS Section, Rack E1, Shelf 1, Call No. 954.93 DES
+Waiting List: 0 students
+Similar / Alternative Books: B019 (Sapiens), for wider historical context only
+Notes: 1 reference copy in the Reading Room (Reference Only).
+
+BOOK ID: B018
+Title: The Silk Roads: A New History of the World
+Author(s): Peter Frankopan
+Category: History
+Topics: trade routes, empires, Central Asia, global connections, world history
+Loan Type: Standard (14 days)
+Total Copies: 2
+Available Copies: 0
+Status: Reserved
+Shelf Location: Level 1, HIS Section, Rack E2, Shelf 3, Call No. 909 FRA
+Waiting List: 1 student (1 copy on Hold Shelf H for position 1)
+Next Expected Return: 2026-12-10
+Similar / Alternative Books: B019 (Sapiens), B020 (Guns, Germs, and Steel)
+Notes: None.
+
+BOOK ID: B019
+Title: Sapiens: A Brief History of Humankind
+Author(s): Yuval Noah Harari
+Category: History
+Topics: human evolution, agricultural revolution, empires, money, scientific revolution
+Loan Type: Standard (14 days)
+Total Copies: 4
+Available Copies: 2
+Status: Available
+Shelf Location: Level 1, HIS Section, Rack E2, Shelf 1, Call No. 909 HAR
+Waiting List: 0 students
+Similar / Alternative Books: B020 (Guns, Germs, and Steel), B018 (The Silk Roads)
+Notes: Approved course alternative for HIS2400 when B018 is unavailable.
+
+BOOK ID: B020
+Title: Guns, Germs, and Steel: The Fates of Human Societies
+Author(s): Jared Diamond
+Category: History
+Topics: geography and history, agriculture, disease, technology, global inequality
+Loan Type: Standard (14 days)
+Total Copies: 2
+Available Copies: 1
+Status: Available
+Shelf Location: Level 1, HIS Section, Rack E2, Shelf 2, Call No. 303.4 DIA
+Waiting List: 0 students
+Similar / Alternative Books: B019 (Sapiens), B018 (The Silk Roads)
+Notes: None.
+
+--------------------------------------------------------------------------------
+2.6 CATALOG SUMMARY BY STATUS (as of 2026-12-01)
+--------------------------------------------------------------------------------
+
+Available now:
+- B002, B003, B004, B006, B007, B010, B012, B013, B014, B015, B017, B019, B020, B022
+
+Checked Out (join the waiting list or take an alternative):
+- B001, B008, B009, B016, B021
+
+Reserved (copy on the Hold Shelf for the first student in the queue):
+- B005, B011, B018
+
+
+================================================================================
+SECTION 3: BORROWING RULES
+================================================================================
+
+3.1 Maximum Books Allowed Per Member Category
+- Foundation programme student: 3 books at a time
+- Undergraduate student (Year 1 to Year 4): 5 books at a time
+- Postgraduate student (MSc, MPhil, PhD): 8 books at a time
+- Items on the Hold Shelf waiting for a student do NOT count toward the
+  limit until the student collects them.
+- Waiting-list entries do NOT count toward the borrowing limit.
+
+3.2 Standard Loan Period
+- Standard loan: 14 calendar days from the date of checkout.
+- If the due date falls on a Sunday, public holiday or Poya day, it moves to
+  the next working day.
+- Reference Only copies cannot be borrowed.
+
+3.3 Conditions to Borrow
+A student may borrow a book only if ALL of the following are true:
+- The student ID is valid and the account status is Active.
+- The student has no overdue items.
+- The student's unpaid fines are LKR 500 or less.
+- The student is below the borrowing limit for their category.
+- The book has an Available copy on the open shelf, OR the student is the
+  person named on the Hold Shelf copy for that book.
+- The student does not already have another copy of the same title on loan.
+
+3.4 Checkout Methods
+- Self-checkout kiosk on the Ground Floor (student ID card required).
+- Circulation Desk during opening hours.
+- The Librarian Agent may confirm eligibility and availability, but the
+  physical checkout must happen at the kiosk or desk.
+
+
+================================================================================
+SECTION 4: RENEWAL RULES
+================================================================================
+
+4.1 Basic Renewal Rules
+- Maximum renewals per loan: 2.
+- Each renewal extends the loan by 14 days from the CURRENT due date
+  (not from the day the renewal is requested).
+- Renewal window: a loan can be renewed from 3 days before its due date up to
+  and including the due date. Requests earlier than this are refused with the
+  date the window opens.
+- Renewals can be requested through the Student Agent, the online portal, the
+  self-checkout kiosk or the Circulation Desk.
+
+4.2 Conditions When Renewal Is Denied
+A renewal is DENIED if any one of these is true:
+- R1. The item is already overdue (today is after the due date).
+- R2. The student has any OTHER overdue item on their account.
+- R3. One or more students are on the waiting list for that title, including
+      a student who already has a copy waiting on the Hold Shelf.
+- R4. The loan has already been renewed 2 times (maximum reached).
+- R5. The student's unpaid fines are more than LKR 500.
+- R6. The student's account is Restricted or Suspended.
+- R7. The item has been recalled by the library (for example, for an exam
+      reserve collection).
+- R8. The request is earlier than the renewal window (more than 3 days before
+      the due date). This is a "not yet" refusal; the student may try again
+      once the window opens.
+
+4.3 What to Offer When a Renewal Is Denied
+- R1 or R2: Ask the student to return the overdue item(s) first and explain
+  the fine.
+- R3: Explain that another student is waiting. Offer to place the student on
+  the waiting list after they return the book, and suggest an alternative
+  from SECTION 8.
+- R4: The student must return the book. They may borrow it again from the
+  next calendar day if a copy is available and no one is waiting.
+- R5: Ask the student to pay fines at the Circulation Desk or online portal
+  until the unpaid balance is LKR 500 or less.
+- R8: Tell the student the exact date their renewal window opens.
+
+
+================================================================================
+SECTION 5: OVERDUE FINES AND ACCOUNT RESTRICTIONS
+================================================================================
+
+5.1 Fine Rates
+- Standard loan overdue fine: LKR 20 per day per book.
+- Maximum fine per book: LKR 1,000.
+- Lost or badly damaged book: replacement cost of the book plus a LKR 500
+  processing fee.
+- Fines are counted from the day after the due date. There is no grace period.
+
+5.2 Account Status Levels
+- Active: Normal borrowing, renewing and waiting-list privileges.
+- Restricted: The student has one or more overdue items. They cannot borrow,
+  renew, or join a waiting list until all overdue items are returned. The
+  status returns to Active automatically after return (any fine is then
+  added to the unpaid balance).
+- Suspended: Unpaid fines are more than LKR 500. The student cannot borrow,
+  renew, or join a waiting list until the unpaid balance is LKR 500 or less.
+  Returning books is always allowed.
+
+5.3 Reminders
+- Automatic email and SMS reminder 2 days before each due date.
+- Overdue notice on day 1, day 7 and day 14 after the due date.
+- After 30 days overdue, the book is treated as lost and the replacement
+  charge is applied.
+
+
+================================================================================
+SECTION 6: WAITING LIST (RESERVATION) RULES
+================================================================================
+
+6.1 When a Student Can Join a Waiting List
+- Only for titles with status Checked Out or Reserved (Available titles must
+  be borrowed directly from the shelf).
+- The student's account must be Active (not Restricted or Suspended).
+- Maximum 3 active waiting-list entries per student at any time.
+- A student cannot join the waiting list for a title they currently have on loan.
+- A student who is at their borrowing limit MAY join a waiting list, but must
+  have a free slot when they collect the book.
+
+6.2 Priority Order
+The queue for each title is ordered by priority tier first, then by the date
+and time the student joined (first come, first served within the same tier).
+- Tier 1: The title is REQUIRED reading for a module the student is enrolled
+  in this semester, OR the student is registered with the Disability Support
+  Unit for an access accommodation.
+- Tier 2: Postgraduate research students who need the title for their thesis
+  (confirmed by their supervisor).
+- Tier 3: All other students.
+- A student who joins later in a higher tier is placed ahead of all students in
+  lower tiers, but never ahead of someone who has already been notified and has
+  a copy on the Hold Shelf.
+
+6.3 Hold Shelf Process
+- When a copy is returned, it is placed on Hold Shelf H (Ground Floor,
+  Circulation Desk) for the student at position 1.
+- The student is notified by email and SMS on the same day.
+- Collection period: 3 days from notification (excluding Sundays, public
+  holidays and Poya days).
+- If the student does not collect it in time, the hold expires, the student is
+  removed from the queue, and the copy passes to the next student.
+- Two expired holds within one semester: the student cannot join any waiting
+  list for 30 days.
+- At collection the student must still meet all the conditions in SECTION 3.3.
+
+6.4 Cancelling
+- A student may cancel their own waiting-list entry at any time with no penalty
+  before they are notified.
+
+
+================================================================================
+SECTION 7: CURRENT WAITING LISTS (as of 2026-12-01)
+================================================================================
+
+Waiting list for B001 - Introduction to Algorithms
+- Position 1: STU-2024-0187 (Sahan Gunasekara), Tier 1 (CS2010 required), joined 2026-11-18
+- Position 2: STU-2023-0145 (Nimal Perera), Tier 1 (CS2010 required), joined 2026-11-20
+- Position 3: STU-2024-0302 (other member), Tier 3, joined 2026-11-25
+- Next copy expected: 2026-12-04
+
+Waiting list for B005 - Database System Concepts
+- Position 1: STU-2023-0412 (other member), Tier 1 (DB2020 required). Copy on Hold
+  Shelf H. Notified 2026-11-30. Must collect by 2026-12-03.
+- Position 2: STU-2024-0275 (other member), Tier 1 (DB2020 required), joined 2026-11-26
+
+Waiting list for B009 - Pattern Recognition and Machine Learning
+- Position 1: STU-2023-0056 (Priya Navaratnam), Tier 1 (ML3010 required), joined 2026-11-21
+- Position 2: STU-2022-0519 (other member), Tier 3, joined 2026-11-24
+- Next copy expected: 2026-12-08
+
+Waiting list for B011 - Deep Learning
+- Position 1: STU-2021-0633 (other member), Tier 2 (MSc thesis). Copy on Hold Shelf H.
+  Notified 2026-11-30. Must collect by 2026-12-03.
+- Position 2: STU-2023-0056 (Priya Navaratnam), Tier 3, joined 2026-11-22
+
+Waiting list for B016 - One Hundred Years of Solitude
+- Position 1: STU-2023-0307 (other member), Tier 1 (LIT2100 required), joined 2026-11-23
+- Next copy expected: 2026-12-02
+
+Waiting list for B018 - The Silk Roads
+- Position 1: STU-2022-0290 (other member), Tier 1 (HIS2400 required). Copy on Hold
+  Shelf H. Notified 2026-11-29. Must collect by 2026-12-02.
+
+Waiting list for B021 - Artificial Intelligence: A Modern Approach
+- Position 1: STU-2023-0188 (other member), Tier 1 (CS3010 required), joined 2026-11-19
+- Position 2: STU-2024-0411 (other member), Tier 3, joined 2026-11-27
+- Next copy expected: 2026-12-06
+
+Titles with NO waiting list (current borrowers may renew if otherwise eligible):
+- B002, B003, B004, B006, B007, B008, B010, B012, B013, B014, B015, B017, B019, B020, B022
+
+
+================================================================================
+SECTION 8: ALTERNATIVE BOOK RULES
+================================================================================
+
+8.1 When to Suggest an Alternative
+- The requested title has status Checked Out or Reserved.
+- The student cannot renew a book because others are waiting (rule R3).
+- The student is at the bottom of a long queue (position 3 or later).
+- Always suggest an alternative IN ADDITION to offering the waiting list,
+  never instead of it, unless the student says they do not want to wait.
+
+8.2 How to Choose an Alternative (apply in this order)
+- Step 1: Use the "Similar / Alternative Books" field in the book's catalog
+  record. Approved course alternatives (marked in Notes) come first.
+- Step 2: Only suggest alternatives whose Status is Available right now.
+- Step 3: Prefer the same Category and the most overlapping Topics.
+- Step 4: Match the student's level (introductory books for Year 1 and 2,
+  advanced books for Year 3, 4 and postgraduates).
+- Step 5: If no alternative is available, offer these in order:
+  a) The Reference Only copy in the Reading Room (if one exists).
+  b) The e-book through the library digital portal (if one exists).
+  c) An inter-library loan request (takes 5 to 10 working days).
+- Step 6: Tell the student the expected return date of the original title so
+  they can decide whether to wait.
+
+8.3 Approved Alternatives Map
+- B001 Introduction to Algorithms -> B022 Algorithm Design (Available, approved for CS2010); also Reading Room copy and e-book.
+- B005 Database System Concepts -> B006 Fundamentals of Database Systems (Available, approved for DB2020); B007 SQL Performance Explained (Available, for SQL and indexing topics); also Reading Room copy.
+- B008 Designing Data-Intensive Applications -> B006 Fundamentals of Database Systems (Available); B007 SQL Performance Explained (Available).
+- B009 Pattern Recognition and Machine Learning -> B012 An Introduction to Statistical Learning (Available, approved for ML3010); B010 Hands-On Machine Learning (Available).
+- B011 Deep Learning -> B010 Hands-On Machine Learning (Available, chapters on neural networks); free online edition via the digital portal.
+- B016 One Hundred Years of Solitude -> B014 Things Fall Apart (Available, approved for LIT2100).
+- B018 The Silk Roads -> B019 Sapiens (Available, approved for HIS2400); B020 Guns, Germs, and Steel (Available).
+- B021 Artificial Intelligence: A Modern Approach -> B012 An Introduction to Statistical Learning (Available, for machine-learning chapters); B010 Hands-On Machine Learning (Available); also Reading Room copy.
+
+8.4 Wording Guidance for Alternatives
+- State why the alternative fits (shared topics or approved for the module).
+- State whether it is available now and where it is shelved.
+- Do not claim the alternative covers the full syllabus unless it is marked as
+  an approved course alternative.
+
+
+================================================================================
+SECTION 9: LIBRARIAN AGENT DECISION PROCEDURES
+================================================================================
+
+9.1 Procedure: Borrow Request
+- Step 1: Find the student record (provided by the Student Agent) and check
+  account status, overdue items and unpaid fines.
+- Step 2: If Restricted or Suspended, refuse and explain why (SECTION 5.2).
+- Step 3: Compare current borrowed count with the category limit (SECTION 3.1).
+  If at the limit, refuse and suggest returning a book first.
+- Step 4: Look up the BOOK ID and check Status and Available Copies.
+- Step 5: If Available, confirm eligibility and give the shelf location.
+- Step 6: If Checked Out or Reserved, offer the waiting list (SECTION 6) and an
+  alternative (SECTION 8).
+
+9.2 Procedure: Renewal Request
+- Step 1: Confirm the student has the book on loan, its due date and renewals used.
+- Step 2: Check rules R1 to R8 in SECTION 4.2 in order. Stop at the first rule
+  that applies and give that reason.
+- Step 3: If none apply, approve the renewal. New due date = current due date
+  plus 14 days. Increase renewals used by 1.
+
+9.3 Procedure: Waiting List Request
+- Step 1: Check the title is Checked Out or Reserved.
+- Step 2: Check the student is Active, has fewer than 3 waiting-list entries
+  and does not already hold the title.
+- Step 3: Decide the tier (SECTION 6.2) and insert the student in the correct
+  position. Tell the student their position and the next expected return date.
+
+9.4 Procedure: Availability or Location Question
+- Give Status, Available Copies, Shelf Location and Call Number.
+- If not available, give the Next Expected Return date and waiting-list size.
+
+9.5 Information the Librarian Agent Must Not Share
+- Names or IDs of other students on a waiting list or holding a copy. Only
+  share the requesting student's own position and the total queue length.
+- Another student's fines or overdue history.

@@ -1,0 +1,6 @@
+# Lightweight stack only - no torch / transformers / sentence-transformers / langchain.
+fastapi
+uvicorn
+chromadb
+google-genai
+python-dotenv

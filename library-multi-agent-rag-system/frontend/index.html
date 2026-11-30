@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Library Help Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <div>
+        <h1>Greenfield Library Help Desk</h1>
+        <p class="sub">Student Agent + Librarian Agent &middot; RAG over two knowledge files</p>
+      </div>
+    </div>
+    <div class="status" id="status" title="Backend status">
+      <span class="dot"></span><span id="status-text">Connecting&hellip;</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: identity + test prompts -->
+    <aside class="panel side">
+      <section class="card">
+        <label for="student" class="eyebrow">Signed in as (demo)</label>
+        <select id="student">
+          <option value="">Guest (no student ID)</option>
+        </select>
+        <p class="hint">The Student Agent only sees <em>your</em> profile. Other students' details are never shared.</p>
+      </section>
+
+      <section class="card prompts">
+        <div class="eyebrow">Test prompts</div>
+        <div id="prompt-groups"></div>
+      </section>
+    </aside>
+
+    <!-- Center: chat -->
+    <section class="panel chat" aria-label="Conversation">
+      <div class="messages" id="messages" aria-live="polite">
+        <div class="msg bot intro">
+          <div class="who">Student Agent</div>
+          <div class="bubble">
+            Hi! Ask me about your loans, renewals, waiting lists, reading lists or where to find a book.
+            For availability and decisions I check with the Librarian Agent, whose catalog has the final word.
+            <span class="muted">Dataset date: <b id="ref-date">2026-12-01</b>.</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="input" rows="1" placeholder="e.g. Can I renew my Operating Systems book?" maxlength="2000" required></textarea>
+        <button type="submit" id="send" aria-label="Send">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5 20 4l-6.5 17-2.6-7.4L3 11.5Z" fill="currentColor"/></svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Right: agent trace -->
+    <aside class="panel trace">
+      <div class="trace-head">
+        <div class="eyebrow">Behind the desk</div>
+        <button class="link" id="clear" type="button">New chat</button>
+      </div>
+      <div id="trace" class="trace-body">
+        <p class="hint">Send a message to see how the agents hand off, what the Librarian Agent decided, and which chunks were retrieved.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
